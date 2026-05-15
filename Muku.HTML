@@ -7,81 +7,59 @@
     <link rel="stylesheet" href="./Muku.CSS">
 </head>
 <body>
-    
+
+
+        
     <script>
-        for (let i = 1; i <= 3; i++) {
 
-            alert("Регистрация" + i);
-
-            // ===== ИМЯ =====
-            let name = prompt("Имя");
-
-            if (name === null) {
-                alert("Заблокировано");
-                console.log("Клиент" + i + " отменил регистрацию");
-                break;
-            }
-
-            while (name.trim() === "") {
-                name = prompt("Пусто");
-            }
-
-            // ===== РОЛЬ =====
-            let role = prompt("Вы кто админ или клиент");
-
-            while (
-                role === null ||
-                role.trim() === "" ||
-                (role.toLowerCase() !== "admin" &&
-                role.toLowerCase() !== "guest")
-            ) {
-                role = prompt("пусто");
-            }
-
-            // ===== ВОЗРАСТ =====
-            let age = prompt("Возраст");
-
-            while (
-                age === null ||
-                age.trim() === "" ||
-                isNaN(age)
-            ) {
-                age = prompt("напишите возраст");
-            }
-
-            age = Number(age);
-
-            console.log("Имя: " + name);
-            console.log("Роль: " + role);
-            console.log("Возраст: " + age);
-
-            // ===== ПРОВЕРКА ДОСТУПА =====
-            if (role.toLowerCase() === "admin") {
-
-                alert("Добро пожаловать, Admin " + name);
-                console.log("Доступ разрешён");
-
-            } else if (age >= 18) {
-
-                alert("Доступ разрешён");
-                console.log("Вам менше 18и");
-
-            } else {
-
-                let yearsLeft = 18 - age;
-
-                alert(
-                    "Доступ запрещён\n" +
-                    "До совершеннолетия осталось: " +
-                    yearsLeft + " лет"
-                );
-
-                console.log("Доступ запрещён");
-            }
-
-            console.log("----------------------");
+        // ===== ВЫБОР РОЛИ =====
+        let role = prompt("Вы admin или guest?");
+        
+        console.log(role);
+        
+        // ===== ADMIN =====
+        if (role === "admin") {
+            let adminName = prompt("Напишите имя");
+            console.log("Напишите имя");
+            if (adminName !== null && adminName.trim() !== "") {
+            alert("Добро пожаловать " + adminName + " админ");
+            console.log("Добро пожаловать " + adminName + " админ");
         }
-    </script>
+        
+        // ===== GUEST =====
+        } else if (role === "guest") {
+            let name = prompt("Напишите имя");
+            console.log("Напишите имя");
+            if (name !== null && name.trim() !== "") {
+                let surname = prompt("Напишите фамилию");
+                console.log("Напишите фамилию");
+                if (surname !== null && surname.trim() !== "") {
+                    let age = prompt("Напишите возраст");
+                    console.log("Напишите возраст");
+                    while (
+                        age === null ||
+                        age.trim() === "" ||
+                        isNaN(age)
+                    ) {
+                        age = prompt("Напишите возраст цифрой");
+                        console.log("Напишите возраст цифрой");
+                    }
+                    age = Number(age);
+                    if (age < 18) {
+                        alert("Доступ запрещён, вы молоды");
+                        console.log("Доступ запрещён, вы молоды");
+                    } else {
+                        alert("Доступ разрешён");
+                        console.log("Доступ разрешён");
+                    }
+                }
+            }
+        } else {
+            alert("Ошибка Введите admin или guest");
+            console.log("Ошибка Введите admin или guest");
+        }
+
+</script>
 
 </body>
 </html>
