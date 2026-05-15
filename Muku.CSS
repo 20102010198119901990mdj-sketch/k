@@ -1,0 +1,33 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.div{
+    margin-top: 500px;
+    margin: auto;
+    display: flex;
+    width: 700px;
+    height: 100px;
+    text-align: center;
+}
+
+.buttona{
+    font-size: 50px;
+    width: 600px;
+    height: 100px;
+    margin-right: 50px;
+    text-align: center;
+    border-radius: 20px;
+    background-color: rgba(0, 0, 0, 0.303);
+}
+
+.buttonb{
+    font-size: 50px;
+    width: 600px;
+    height: 100px;
+    text-align: center;
+    border-radius: 20px;
+    background-color: rgba(0, 0, 0, 0.303);
+}

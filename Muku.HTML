@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammedali</title>
+    <link rel="stylesheet" href="./Muku.CSS">
+</head>
+<body>
+    
+    <script>
+        for (let i = 1; i <= 3; i++) {
+
+            alert("Регистрация" + i);
+
+            // ===== ИМЯ =====
+            let name = prompt("Имя");
+
+            if (name === null) {
+                alert("Заблокировано");
+                console.log("Клиент" + i + " отменил регистрацию");
+                break;
+            }
+
+            while (name.trim() === "") {
+                name = prompt("Пусто");
+            }
+
+            // ===== РОЛЬ =====
+            let role = prompt("Вы кто админ или клиент");
+
+            while (
+                role === null ||
+                role.trim() === "" ||
+                (role.toLowerCase() !== "admin" &&
+                role.toLowerCase() !== "guest")
+            ) {
+                role = prompt("пусто");
+            }
+
+            // ===== ВОЗРАСТ =====
+            let age = prompt("Возраст");
+
+            while (
+                age === null ||
+                age.trim() === "" ||
+                isNaN(age)
+            ) {
+                age = prompt("напишите возраст");
+            }
+
+            age = Number(age);
+
+            console.log("Имя: " + name);
+            console.log("Роль: " + role);
+            console.log("Возраст: " + age);
+
+            // ===== ПРОВЕРКА ДОСТУПА =====
+            if (role.toLowerCase() === "admin") {
+
+                alert("Добро пожаловать, Admin " + name);
+                console.log("Доступ разрешён");
+
+            } else if (age >= 18) {
+
+                alert("Доступ разрешён");
+                console.log("Вам менше 18и");
+
+            } else {
+
+                let yearsLeft = 18 - age;
+
+                alert(
+                    "Доступ запрещён\n" +
+                    "До совершеннолетия осталось: " +
+                    yearsLeft + " лет"
+                );
+
+                console.log("Доступ запрещён");
+            }
+
+            console.log("----------------------");
+        }
+    </script>
+
+</body>
+</html>
